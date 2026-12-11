@@ -125,6 +125,35 @@ export default function Dashboard({ datos: D, pronInicial }) {
         </button>
       </header>
 
+      <section className="portada" aria-labelledby="portada-t">
+        <div className="portada-in">
+          <svg className="portada-marca" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="pm-pin" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="0.55" stopColor="#eef3ff" />
+                <stop offset="1" stopColor="#b9cdf5" />
+              </linearGradient>
+              <linearGradient id="pm-mas" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#ffd1dc" />
+                <stop offset="0.5" stopColor="#ff8fa6" />
+                <stop offset="1" stopColor="#8fb4ff" />
+              </linearGradient>
+              <filter id="pm-sombra" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#0b2a7a" floodOpacity=".35" />
+              </filter>
+            </defs>
+            <path filter="url(#pm-sombra)" fill="url(#pm-pin)" d="M48 14c-19.9 0-36 15.6-36 35 0 25.5 30.6 52.4 33.4 54.8a4 4 0 0 0 5.2 0C53.4 101.4 84 74.5 84 49c0-19.4-16.1-35-36-35Zm0 21a14 14 0 1 1 0 28 14 14 0 0 1 0-28Z" />
+            <path filter="url(#pm-sombra)" fill="url(#pm-mas)" d="M88 8a6 6 0 0 1 6 6v12h12a6 6 0 0 1 0 12H94v12a6 6 0 0 1-12 0V38H70a6 6 0 0 1 0-12h12V14a6 6 0 0 1 6-6Z" />
+          </svg>
+          <div>
+            <p className="portada-ceja">Ciencia de Datos e Inteligencia Artificial · Riobamba</p>
+            <p id="portada-t" className="portada-t">ver <em>dónde</em><br />saber <em>cuándo</em><br />actuar <em>a tiempo</em></p>
+            <p className="portada-d">Pronóstico semanal de delitos por parroquia en el cantón Riobamba, con datos abiertos del ECU 911 y modelos en R, con foco en Flores y Cubijíes.</p>
+          </div>
+        </div>
+      </section>
+
       <main id="contenido">
         {tab === 'semana' && <Semana D={D} pron={pron} p1={p1} semanas={semanas} sw={sw} setSem={setSem} verParroquia={verParroquia} ir={ir} oscuro={oscuro} />}
         {tab === 'mapas' && <Mapas D={D} p1={p1} semanas={semanas} sw={sw} setSem={setSem} verParroquia={verParroquia} oscuro={oscuro} />}
