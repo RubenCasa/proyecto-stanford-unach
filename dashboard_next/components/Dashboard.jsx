@@ -110,10 +110,6 @@ export default function Dashboard({ datos: D, pronInicial }) {
   }, [pron, hoy]);
   const sw = semanas.find(w => w.h === sem) || semanas[0];
   const p1 = useMemo(() => pron.filter(p => p.horizonte === sw.h), [pron, sw]);
-  const resumen = useMemo(() => ({
-    total: p1.reduce((a, p) => a + p.prediccion, 0), n: p1.length,
-    altas: p1.filter(p => p.alerta === 'Alta').length, medias: p1.filter(p => p.alerta === 'Media').length,
-  }), [p1]);
   const fechaDatos = new Date(D.generado + 'T12:00').toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
@@ -139,73 +135,6 @@ export default function Dashboard({ datos: D, pronInicial }) {
         </button>
       </header>
 
-      {tab === 'semana' && (
-      <section className="portada" aria-labelledby="portada-t">
-        <div className="portada-in">
-          <svg className="portada-marca" viewBox="0 0 130 130" aria-hidden="true">
-            <defs>
-              <linearGradient id="pm-u" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.55" stopColor="#f3f6ff" />
-                <stop offset="1" stopColor="#c9d7fb" />
-              </linearGradient>
-              <linearGradient id="pm-u-luz" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#fff" stopOpacity=".95" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="68" y1="58" x2="118" y2="6">
-                <stop offset="0" stopColor="#f0386b" />
-                <stop offset="0.28" stopColor="#ff9db5" />
-                <stop offset="0.5" stopColor="#ffffff" />
-                <stop offset="0.72" stopColor="#b8cbff" />
-                <stop offset="1" stopColor="#3f6fe6" />
-              </linearGradient>
-              <linearGradient id="pm-mas-luz" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".85" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </linearGradient>
-              <radialGradient id="pm-halo">
-                <stop offset="0" stopColor="#ff8fb0" stopOpacity=".55" />
-                <stop offset="1" stopColor="#ff8fb0" stopOpacity="0" />
-              </radialGradient>
-              <filter id="pm-sombra" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#0a2370" floodOpacity=".28" />
-              </filter>
-            </defs>
-            <circle cx="92" cy="30" r="34" fill="url(#pm-halo)" />
-            <g filter="url(#pm-sombra)">
-              {/* U: dos astas y una curva amplia, con esquinas suavizadas */}
-              <path fill="url(#pm-u)" stroke="url(#pm-u)" strokeWidth="5" strokeLinejoin="round"
-                d="M16 46h24v42a11 11 0 0 0 22 0V46h24v42c0 19.3-15.7 35-35 35S16 107.3 16 88Z" />
-              <path fill="url(#pm-u-luz)" opacity=".7" d="M19 49h7v39c0 11 5 20 13 26-12-4-20-14-20-26Z" />
-              <g transform="rotate(-8 93 32)">
-                <rect x="85" y="5" width="17" height="54" rx="8.5" fill="url(#pm-mas)" />
-                <rect x="66" y="23.5" width="54" height="17" rx="8.5" fill="url(#pm-mas)" />
-                <rect x="88" y="8" width="5.5" height="22" rx="2.75" fill="url(#pm-mas-luz)" />
-                <rect x="70" y="26" width="18" height="5" rx="2.5" fill="url(#pm-mas-luz)" opacity=".7" />
-              </g>
-            </g>
-          </svg>
-          <div>
-            <p className="portada-ceja">Ciencia de Datos e Inteligencia Artificial · Riobamba</p>
-            <p id="portada-t" className="portada-t">
-              <span className="pl" style={{ '--i': 0 }}>ver <em>dónde</em></span>
-              <span className="pl" style={{ '--i': 1 }}>saber <em>cuándo</em></span>
-              <span className="pl" style={{ '--i': 2 }}>actuar <em>a tiempo</em></span>
-            </p>
-            <p className="portada-d">Pronóstico semanal de delitos por parroquia en el cantón Riobamba, con datos abiertos del ECU 911 y modelos en R, con foco en Flores y Cubijíes.</p>
-            <ul className="portada-cifras" aria-label={`Resumen: ${sw.etiqueta}`}>
-              <li><b>{fmt(resumen.total)}</b><span>delitos esperados · {sw.etiqueta.toLowerCase()}</span></li>
-              <li><b>{resumen.n}</b><span>parroquias vigiladas</span></li>
-              <li className={resumen.altas ? 'pc-alerta' : resumen.medias ? 'pc-atencion' : 'pc-ok'}>
-                <b><i aria-hidden="true" />{resumen.altas ? `${resumen.altas} en alerta` : resumen.medias ? `${resumen.medias} en atención` : 'Todo normal'}</b>
-                <span>{resumen.altas || resumen.medias ? 'revisa el mapa de la semana' : 'ninguna fuera de lo habitual'}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      )}
 
       <main id="contenido">
         {tab === 'semana' && <Semana D={D} pron={pron} p1={p1} semanas={semanas} sw={sw} setSem={setSem} verParroquia={verParroquia} ir={ir} oscuro={oscuro} />}
