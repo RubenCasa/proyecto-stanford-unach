@@ -24,7 +24,17 @@ const I = {
   flecha: 'M5 12h14m-6-6 6 6-6 6',
   atras: 'M19 12H5m6 6-6-6 6-6',
   bajar: 'M12 4v12m-5-5 5 5 5-5M5 20h14',
+  mapa: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14',
+  pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  tendencia: 'M3 17l6-6 4 4 8-8m0 0h-5m5 0v5',
+  libro: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zm0 14a2 2 0 0 1 2-2h13',
 };
+const ATAJOS = [
+  ['mapas', 'mapa', '¿Dónde hay más riesgo?', 'Cinco mapas del cantón: estado, probabilidad, delitos por km² y cambio.'],
+  ['parroquias', 'pin', '¿Cómo está mi parroquia?', 'Ficha de cada parroquia: próximas semanas e historia mes a mes.'],
+  ['futuro', 'tendencia', '¿Qué pasará hasta 2029?', 'Delitos esperados por año y qué parroquias suben o bajan.'],
+  ['metodo', 'libro', '¿De dónde salen los números?', 'Qué se cuenta como delito, cuándo hay alerta y qué tan confiable es.'],
+];
 
 function Selector({ semanas, sem, setSem }) {
   return (
@@ -295,7 +305,7 @@ function Semana({ D, p1, semanas, sw, setSem, verParroquia, ir, oscuro }) {
         </div>
       </section>
 
-      <section className="como">
+      <section className="como panel">
         <h2>Cómo leer el estado</h2>
         <dl>
           <div><dt><Estado a="Normal" /></dt><dd>El pronóstico está dentro de lo que suele pasar en esa parroquia.</dd></div>
@@ -303,6 +313,19 @@ function Semana({ D, p1, semanas, sw, setSem, verParroquia, ir, oscuro }) {
           <div><dt><Estado a="Alta" /></dt><dd>Se espera bastante más de lo habitual y la diferencia es mayor que la variación normal.</dd></div>
         </dl>
         <p className="nota">«Habitual» es el promedio de las últimas 52 semanas. Son una guía para decidir dónde mirar primero, no una certeza. <button className="enlace" onClick={() => ir('metodo')}>Cómo se calcula</button></p>
+      </section>
+
+      <section className="atajos" aria-labelledby="atajos-t">
+        <h2 id="atajos-t">¿Qué más quieres saber?</h2>
+        <div className="atajos-g">
+          {ATAJOS.map(([k, ic, t, d]) => (
+            <button key={k} className="atajo" onClick={() => ir(k)}>
+              <span className="atajo-i"><Icono d={I[ic]} /></span>
+              <b>{t}</b><span>{d}</span>
+              <span className="ir" aria-hidden="true"><Icono d={I.flecha} /></span>
+            </button>
+          ))}
+        </div>
       </section>
     </>
   );
@@ -380,13 +403,13 @@ function Parroquia({ D, pron, p1, sw, semanas, setSem, par, setPar, oscuro }) {
           <p className="nota">Probabilidad de que ocurra al menos un delito en cada semana. Con tan pocos casos, esta es la forma más honesta de leer el pronóstico. La semana elegida está marcada.</p>
           <LineChart h={220} label={`Probabilidad semanal en ${nom(par)}`} x={sems.map(s => 'Semana del ' + semana(s.semana_inicio).corto)}
             xlab={sems.map((s, i) => [i, semana(s.semana_inicio).desde]).filter((_, i) => i % 2 === 0 || i === iActual)} yfmt={v => fmt(v) + ' %'}
-            series={[{ n: 'Probabilidad', c: 'var(--acc)', y: sems.map(s => s.prob_al_menos_1) }]} marca={iActual >= 0 ? { s: 0, i: iActual } : null} />
+            series={[{ n: 'Probabilidad', c: 'var(--acc)', relleno: 1, y: sems.map(s => s.prob_al_menos_1) }]} marca={iActual >= 0 ? { s: 0, i: iActual } : null} />
           </> : <>
           <p className="nota">Delitos esperados por semana (línea), su rango probable (sombra) y lo habitual (línea gris). La semana elegida está marcada.</p>
           <LineChart h={240} label={`Pronóstico semanal de ${nom(par)}`} x={sems.map(s => 'Semana del ' + semana(s.semana_inicio).corto)}
             xlab={sems.map((s, i) => [i, semana(s.semana_inicio).desde]).filter((_, i) => i % 2 === 0 || i === iActual)}
             yfmt={yf} bands={[{ lo: sems.map(s => s.rango_bajo), hi: sems.map(s => s.rango_alto), c: 'var(--acc)', o: 0.14 }]}
-            series={[{ n: 'Habitual', c: 'var(--mut2)', dash: 1, w: 1.5, y: sems.map(s => s.media_52_semanas) }, { n: 'Esperados', c: 'var(--acc)', y: sems.map(s => s.prediccion) }]} marca={iActual >= 0 ? { s: 1, i: iActual } : null} />
+            series={[{ n: 'Habitual', c: 'var(--mut2)', dash: 1, w: 1.5, y: sems.map(s => s.media_52_semanas) }, { n: 'Esperados', c: 'var(--acc)', relleno: 1, y: sems.map(s => s.prediccion) }]} marca={iActual >= 0 ? { s: 1, i: iActual } : null} />
           </>}
         </section>
 
@@ -398,7 +421,7 @@ function Parroquia({ D, pron, p1, sw, semanas, setSem, par, setPar, oscuro }) {
           <p className="nota">Línea continua: lo que registró el ECU 911. Línea punteada: lo que calcula el modelo ({ser.modelo}). La sombra muestra dónde caería la cifra 8 de cada 10 veces.</p>
           <LineChart h={300} label={`Delitos por mes en ${nom(par)}`} x={idx.map(i => mesTxt(ser.mes[i]))} xlab={lab} corte={corte} yfmt={yf}
             bands={[{ lo: idx.map(i => ser.b95[i]), hi: idx.map(i => ser.a95[i]), c: 'var(--acc2)', o: 0.08 }, { lo: idx.map(i => ser.b80[i]), hi: idx.map(i => ser.a80[i]), c: 'var(--acc2)', o: 0.16 }]}
-            series={[{ n: 'Registrados', c: 'var(--acc)', y: idx.map(i => (ser.tipo[i] === 'Real' ? ser.inc[i] : null)) }, { n: 'Pronóstico', c: 'var(--acc2)', dash: 1, y: idx.map(i => (i >= ip - 1 ? ser.inc[i] : null)) }]} />
+            series={[{ n: 'Registrados', c: 'var(--acc)', relleno: 1, y: idx.map(i => (ser.tipo[i] === 'Real' ? ser.inc[i] : null)) }, { n: 'Pronóstico', c: 'var(--acc2)', dash: 1, y: idx.map(i => (i >= ip - 1 ? ser.inc[i] : null)) }]} />
           <p className="resumen">
             En {nom(par)} hubo <b>{fmt(c['2025'])}</b> delitos en 2025 y se esperan <b>{fmt(c['2029'])}</b> en 2029: {ruido(c) ? <>se mantendría <b>estable</b>, porque la diferencia cabe dentro de la variación normal.</> : <>{c.cambio_2025_2029_pct > 0 ? 'subiría' : 'bajaría'} un <b>{fmt(Math.abs(c.cambio_2025_2029_pct))} %</b>.</>}
             {top2[0] && c['2025'] >= 12 ? <> Los meses con más casos suelen ser <b>{top2[0]}</b> y <b>{top2[1]}</b>.</> : null}

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { fmt } from '../lib/util';
 
 /* Escala "redonda" para el eje Y: 4 divisiones con pasos de 1, 2, 2,5, 5 o 10 */
@@ -12,6 +12,7 @@ function escalaY(max, min = 0) {
 /* Líneas con bandas de rango, línea de "hoy" y lectura al pasar el cursor o tocar. Sin librerías. */
 export function LineChart({ x, series, bands = [], h = 300, xlab = [], corte = null, corteTxt = 'pronóstico', yfmt = v => fmt(v), label = 'Gráfico', compact = false, marca = null }) {
   const [hov, setHov] = useState(null);
+  const gid = useId().replace(/:/g, '');
   const w = compact ? 340 : 760, p = compact ? { l: 34, r: 8, t: 10, b: 22 } : { l: 48, r: 16, t: 16, b: 30 };
   const iw = w - p.l - p.r, ih = h - p.t - p.b, n = x.length;
   const todos = series.flatMap(s => s.y).concat(bands.flatMap(b => b.hi)).filter(v => v != null);
@@ -23,6 +24,12 @@ export function LineChart({ x, series, bands = [], h = 300, xlab = [], corte = n
     b.hi.forEach((v, i) => { if (v != null) up += `${up ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; });
     for (let i = n - 1; i >= 0; i--) if (b.lo[i] != null) dn += `L${X(i).toFixed(1)},${Y(b.lo[i]).toFixed(1)}`;
     return up ? up + dn + 'Z' : '';
+  };
+  /* relleno suave bajo una línea (de su primer a su último punto) */
+  const bajo = ys => {
+    const idx = ys.map((v, i) => (v != null ? i : -1)).filter(i => i >= 0);
+    if (idx.length < 2) return '';
+    return path(ys) + `L${X(idx[idx.length - 1]).toFixed(1)},${Y(0).toFixed(1)}L${X(idx[0]).toFixed(1)},${Y(0).toFixed(1)}Z`;
   };
   const mover = e => {
     const r = e.currentTarget.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
@@ -38,6 +45,11 @@ export function LineChart({ x, series, bands = [], h = 300, xlab = [], corte = n
         {corte != null && corte > 0 && <rect x={X(corte - 1)} y={p.t} width={Math.max(0, X(n - 1) - X(corte - 1))} height={ih} className="fut" />}
         {bands.map((b, k) => <path key={k} d={area(b)} style={{ fill: b.c }} opacity={b.o} />)}
         {corte != null && corte > 0 && !compact && <text x={X(corte - 1) + 8} y={p.t + 14} className="ax fut-t">{corteTxt} →</text>}
+        <defs>{series.map((s, k) => s.relleno && (
+          <linearGradient key={k} id={`${gid}r${k}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style={{ stopColor: s.c }} stopOpacity=".28" /><stop offset="1" style={{ stopColor: s.c }} stopOpacity="0" />
+          </linearGradient>))}</defs>
+        {series.map((s, k) => s.relleno && <path key={'r' + k} d={bajo(s.y)} fill={`url(#${gid}r${k})`} />)}
         {series.map(s => <path key={s.n} d={path(s.y)} fill="none" style={{ stroke: s.c }} strokeWidth={s.w || (compact ? 2 : 2.25)} strokeDasharray={s.dash ? '5 5' : undefined} strokeLinejoin="round" strokeLinecap="round" />)}
         {hov && <line x1={X(hov.i)} x2={X(hov.i)} y1={p.t} y2={p.t + ih} className="cur" />}
         {hov && series.map(s => s.y[hov.i] != null && <circle key={s.n} cx={X(hov.i)} cy={Y(s.y[hov.i])} r="4.5" style={{ fill: s.c }} className="dot" />)}
