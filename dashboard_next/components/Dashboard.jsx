@@ -270,7 +270,9 @@ function Parroquia({ D, pron, p1, sw, semanas, setSem, par, setPar, oscuro }) {
   const ip = ser.tipo.indexOf('Pronóstico');
   const idx = ser.mes.map((_, i) => i).filter(i => ser.mes[i] >= (desde === 'todo' ? '0' : desde + '-01'));
   const k = az ? az.MAE_modelo / Math.max(az.MAE_modelo_perfecto, 0.001) : 1;
-  const conf = k <= 1.15 ? ['El modelo acierta casi lo máximo que los datos permiten.', 'ok'] : k <= 1.35 ? ['El modelo está cerca del máximo posible.', 'warn'] : ['El modelo todavía tiene margen de mejora aquí.', 'bad'];
+  /* k compara el error del modelo con el de un modelo «perfecto» (que solo falla por azar) */
+  const conf = k <= 1.15 ? ['El modelo acierta casi lo máximo que los datos permiten.', 'ok'] : k <= 1.6 ? ['Es un pronóstico razonable.', 'warn'] : ['El modelo todavía tiene margen de mejora aquí.', 'bad'];
+  const errPct = az && az.media_semanal >= 2 ? (az.MAE_modelo / az.media_semanal) * 100 : null;
   const pocos = p.media_52_semanas < 1;
   const top2 = (() => {
     const s = Array(12).fill(0), n = Array(12).fill(0);
@@ -363,7 +365,7 @@ function Parroquia({ D, pron, p1, sw, semanas, setSem, par, setPar, oscuro }) {
         {az && (
           <section className="panel conf">
             <h2>¿Qué tan confiable es aquí?</h2>
-            <p><span className={`punto ${conf[1]}`} />{conf[0]} En el último año (52 semanas de prueba) se equivocó en promedio <b>{fmt(az.MAE_modelo, 2)}</b> delitos por semana; el mínimo posible con estos datos era <b>{fmt(az.MAE_modelo_perfecto, 2)}</b>.</p>
+            <p><span className={`punto ${conf[1]}`} />{conf[0]} En el último año (52 semanas de prueba) se equivocó en promedio <b>{fmt(az.MAE_modelo, 2)}</b> delitos por semana{errPct != null && <> (≈<b>{fmt(errPct)} %</b> de una semana habitual)</>}. Incluso un modelo perfecto se equivocaría unos <b>{fmt(az.MAE_modelo_perfecto, 2)}</b>, porque parte de los delitos es azar que nadie puede predecir.</p>
             {pocos && <p className="nota">Con tan pocos casos por semana, cualquier modelo tendrá un error relativo alto. Eso no significa que esté mal: casi no hay casos que predecir.</p>}
           </section>
         )}
