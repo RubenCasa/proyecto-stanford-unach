@@ -100,6 +100,10 @@ export default function Dashboard({ datos: D, pronInicial }) {
   }, [pron, hoy]);
   const sw = semanas.find(w => w.h === sem) || semanas[0];
   const p1 = useMemo(() => pron.filter(p => p.horizonte === sw.h), [pron, sw]);
+  const resumen = useMemo(() => ({
+    total: p1.reduce((a, p) => a + p.prediccion, 0), n: p1.length,
+    altas: p1.filter(p => p.alerta === 'Alta').length, medias: p1.filter(p => p.alerta === 'Media').length,
+  }), [p1]);
   const fechaDatos = new Date(D.generado + 'T12:00').toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
@@ -174,8 +178,20 @@ export default function Dashboard({ datos: D, pronInicial }) {
           </svg>
           <div>
             <p className="portada-ceja">Ciencia de Datos e Inteligencia Artificial · Riobamba</p>
-            <p id="portada-t" className="portada-t">ver <em>dónde</em><br />saber <em>cuándo</em><br />actuar <em>a tiempo</em></p>
+            <p id="portada-t" className="portada-t">
+              <span className="pl" style={{ '--i': 0 }}>ver <em>dónde</em></span>
+              <span className="pl" style={{ '--i': 1 }}>saber <em>cuándo</em></span>
+              <span className="pl" style={{ '--i': 2 }}>actuar <em>a tiempo</em></span>
+            </p>
             <p className="portada-d">Pronóstico semanal de delitos por parroquia en el cantón Riobamba, con datos abiertos del ECU 911 y modelos en R, con foco en Flores y Cubijíes.</p>
+            <ul className="portada-cifras" aria-label={`Resumen: ${sw.etiqueta}`}>
+              <li><b>{fmt(resumen.total)}</b><span>delitos esperados · {sw.etiqueta.toLowerCase()}</span></li>
+              <li><b>{resumen.n}</b><span>parroquias vigiladas</span></li>
+              <li className={resumen.altas ? 'pc-alerta' : resumen.medias ? 'pc-atencion' : 'pc-ok'}>
+                <b><i aria-hidden="true" />{resumen.altas ? `${resumen.altas} en alerta` : resumen.medias ? `${resumen.medias} en atención` : 'Todo normal'}</b>
+                <span>{resumen.altas || resumen.medias ? 'revisa el mapa de la semana' : 'ninguna fuera de lo habitual'}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
