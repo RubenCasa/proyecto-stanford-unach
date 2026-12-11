@@ -131,21 +131,22 @@ export default function Dashboard({ datos: D, pronInicial }) {
             <defs>
               <linearGradient id="pm-u" gradientUnits="userSpaceOnUse" x1="20" y1="40" x2="70" y2="125">
                 <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.6" stopColor="#f1f5ff" />
-                <stop offset="1" stopColor="#c3d4f7" />
+                <stop offset="0.7" stopColor="#ffffff" />
+                <stop offset="1" stopColor="#e6eeff" />
               </linearGradient>
-              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="62" y1="10" x2="104" y2="52">
-                <stop offset="0" stopColor="#ff6f93" />
-                <stop offset="0.38" stopColor="#ffd3de" />
-                <stop offset="0.55" stopColor="#ffffff" />
-                <stop offset="1" stopColor="#6f97ff" />
+              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="62" y1="52" x2="104" y2="8">
+                <stop offset="0" stopColor="#e2486a" />
+                <stop offset="0.3" stopColor="#f6a3b6" />
+                <stop offset="0.52" stopColor="#ffffff" />
+                <stop offset="0.75" stopColor="#c9d8ff" />
+                <stop offset="1" stopColor="#4f7fe6" />
               </linearGradient>
               <linearGradient id="pm-brillo" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#fff" stopOpacity=".9" />
                 <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </linearGradient>
               <filter id="pm-sombra" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#0b2a7a" floodOpacity=".4" />
+                <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#0b2a7a" floodOpacity=".22" />
               </filter>
             </defs>
             <g filter="url(#pm-sombra)">

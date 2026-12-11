@@ -116,33 +116,41 @@ b { font-weight: 650; }
 
 /* ---------- portada ---------- */
 .portada {
-  --p1: #4a86e0; --p2: #1f4fc4; --p3: #4b4fb8; --p4: #6a5cc9;
-  position: relative; color: #fff; overflow: hidden;
+  --p1: #2a63c8; --p2: #4f86d8; --p3: #a9b4e6; --p4: #d9bfe0; --p5: #f0cbd9;
+  position: relative; color: #fff; overflow: hidden; isolation: isolate;
   background:
-    radial-gradient(60% 90% at 8% 20%, color-mix(in srgb, var(--p1) 85%, #fff) 0%, transparent 60%),
-    radial-gradient(55% 80% at 95% 15%, var(--p4) 0%, transparent 65%),
-    linear-gradient(100deg, var(--p1) 0%, var(--p2) 50%, var(--p3) 100%);
+    radial-gradient(45% 120% at 0% 40%, #1f52b8 0%, transparent 70%),
+    radial-gradient(40% 90% at 72% 30%, color-mix(in srgb, var(--p3) 80%, #fff) 0%, transparent 70%),
+    radial-gradient(35% 90% at 100% 60%, var(--p5) 0%, transparent 75%),
+    linear-gradient(95deg, var(--p1) 0%, var(--p2) 34%, var(--p3) 64%, var(--p4) 86%, var(--p5) 100%);
 }
-.portada::after {   /* se funde con el fondo, como un horizonte */
-  content: ""; position: absolute; inset: auto 0 0 0; height: 56px; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 70%, transparent));
+.portada::before {   /* grano de papel */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
-:root[data-theme="dark"] .portada { --p1: #2c5cae; --p2: #173a8f; --p3: #2c2f7d; --p4: #463a8f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .portada { --p1: #2c5cae; --p2: #173a8f; --p3: #2c2f7d; --p4: #463a8f; } }
+.portada::after {   /* se funde con el fondo */
+  content: ""; position: absolute; inset: auto 0 0 0; height: 40px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 55%, transparent));
+}
+:root[data-theme="dark"] .portada { --p1: #1b4396; --p2: #2f5fae; --p3: #5d63a8; --p4: #7b5f9c; --p5: #8f6a8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .portada { --p1: #1b4396; --p2: #2f5fae; --p3: #5d63a8; --p4: #7b5f9c; --p5: #8f6a8f; } }
 .portada-in {
   position: relative; z-index: 1; max-width: 1180px; margin: 0 auto;
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 36px;
-  padding: 40px 16px 64px;
+  display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 28px;
+  padding: 34px 16px 48px;
 }
-.portada-marca { width: 128px; height: 139px; margin-left: 8px; overflow: visible; }
-.portada-ceja { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin-bottom: 10px; }
-.portada-t { margin: 0; font-size: clamp(36px, 5.2vw, 54px); line-height: 1.02; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
+.portada-marca { width: 172px; height: 186px; overflow: visible; }
+.portada-ceja { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin-bottom: 8px; text-shadow: 0 1px 8px rgba(10, 30, 90, .3); }
+.portada-t { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: .98; font-weight: 400; letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(10, 30, 90, .25); }
 .portada-t em { font-style: italic; font-weight: 800; }
-.portada-d { margin-top: 16px; max-width: 62ch; font-size: 16px; line-height: 1.5; opacity: .92; text-wrap: pretty; }
+.portada-in > div { max-width: 540px; padding-bottom: 6px; }
+.portada-d { margin-top: 14px; font-size: 14.5px; line-height: 1.5; opacity: .95; text-shadow: 0 1px 10px rgba(10, 30, 90, .35); text-wrap: pretty; }
 @media (max-width: 720px) {
-  .portada-in { grid-template-columns: 1fr; gap: 16px; padding: 28px 16px 52px; }
-  .portada-marca { width: 72px; height: 78px; margin: 0; }
-  .portada-d { font-size: 15px; }
+  .portada-in { grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 24px 16px 40px; }
+  .portada-marca { width: 84px; height: 91px; }
+  .portada-d { grid-column: 1 / -1; }
+  .portada-in > div { display: contents; }
+  .portada-ceja { display: none; }
 }
 
 main { max-width: 1180px; margin: 0 auto; padding: 8px 16px 48px; }
