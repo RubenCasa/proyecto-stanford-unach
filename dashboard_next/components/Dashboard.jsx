@@ -125,36 +125,50 @@ export default function Dashboard({ datos: D, pronInicial }) {
         </button>
       </header>
 
+      {tab === 'semana' && (
       <section className="portada" aria-labelledby="portada-t">
         <div className="portada-in">
-          <svg className="portada-marca" viewBox="0 0 120 130" aria-hidden="true">
+          <svg className="portada-marca" viewBox="0 0 130 130" aria-hidden="true">
             <defs>
-              <linearGradient id="pm-u" gradientUnits="userSpaceOnUse" x1="20" y1="40" x2="70" y2="125">
+              <linearGradient id="pm-u" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.7" stopColor="#ffffff" />
-                <stop offset="1" stopColor="#e6eeff" />
+                <stop offset="0.55" stopColor="#f3f6ff" />
+                <stop offset="1" stopColor="#c9d7fb" />
               </linearGradient>
-              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="62" y1="52" x2="104" y2="8">
-                <stop offset="0" stopColor="#e2486a" />
-                <stop offset="0.3" stopColor="#f6a3b6" />
-                <stop offset="0.52" stopColor="#ffffff" />
-                <stop offset="0.75" stopColor="#c9d8ff" />
-                <stop offset="1" stopColor="#4f7fe6" />
-              </linearGradient>
-              <linearGradient id="pm-brillo" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#fff" stopOpacity=".9" />
+              <linearGradient id="pm-u-luz" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fff" stopOpacity=".95" />
                 <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </linearGradient>
+              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="68" y1="58" x2="118" y2="6">
+                <stop offset="0" stopColor="#f0386b" />
+                <stop offset="0.28" stopColor="#ff9db5" />
+                <stop offset="0.5" stopColor="#ffffff" />
+                <stop offset="0.72" stopColor="#b8cbff" />
+                <stop offset="1" stopColor="#3f6fe6" />
+              </linearGradient>
+              <linearGradient id="pm-mas-luz" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff" stopOpacity=".85" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
+              </linearGradient>
+              <radialGradient id="pm-halo">
+                <stop offset="0" stopColor="#ff8fb0" stopOpacity=".55" />
+                <stop offset="1" stopColor="#ff8fb0" stopOpacity="0" />
+              </radialGradient>
               <filter id="pm-sombra" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#0b2a7a" floodOpacity=".22" />
+                <feDropShadow dx="0" dy="10" stdDeviation="8" floodColor="#0a2370" floodOpacity=".28" />
               </filter>
             </defs>
+            <circle cx="92" cy="30" r="34" fill="url(#pm-halo)" />
             <g filter="url(#pm-sombra)">
-              <path fill="none" stroke="url(#pm-u)" strokeWidth="24" d="M26 46v42a20 20 0 0 0 40 0V46" />
-              <g transform="rotate(-6 84 31)">
-                <rect x="77" y="7" width="15" height="48" rx="7.5" fill="url(#pm-mas)" />
-                <rect x="60" y="23.5" width="48" height="15" rx="7.5" fill="url(#pm-mas)" />
-                <rect x="79" y="9" width="5" height="20" rx="2.5" fill="url(#pm-brillo)" />
+              {/* U: dos astas y una curva amplia, con esquinas suavizadas */}
+              <path fill="url(#pm-u)" stroke="url(#pm-u)" strokeWidth="5" strokeLinejoin="round"
+                d="M16 46h24v42a11 11 0 0 0 22 0V46h24v42c0 19.3-15.7 35-35 35S16 107.3 16 88Z" />
+              <path fill="url(#pm-u-luz)" opacity=".7" d="M19 49h7v39c0 11 5 20 13 26-12-4-20-14-20-26Z" />
+              <g transform="rotate(-8 93 32)">
+                <rect x="85" y="5" width="17" height="54" rx="8.5" fill="url(#pm-mas)" />
+                <rect x="66" y="23.5" width="54" height="17" rx="8.5" fill="url(#pm-mas)" />
+                <rect x="88" y="8" width="5.5" height="22" rx="2.75" fill="url(#pm-mas-luz)" />
+                <rect x="70" y="26" width="18" height="5" rx="2.5" fill="url(#pm-mas-luz)" opacity=".7" />
               </g>
             </g>
           </svg>
@@ -165,6 +179,7 @@ export default function Dashboard({ datos: D, pronInicial }) {
           </div>
         </div>
       </section>
+      )}
 
       <main id="contenido">
         {tab === 'semana' && <Semana D={D} pron={pron} p1={p1} semanas={semanas} sw={sw} setSem={setSem} verParroquia={verParroquia} ir={ir} oscuro={oscuro} />}
