@@ -127,24 +127,35 @@ export default function Dashboard({ datos: D, pronInicial }) {
 
       <section className="portada" aria-labelledby="portada-t">
         <div className="portada-in">
-          <svg className="portada-marca" viewBox="0 0 120 120" aria-hidden="true">
+          <svg className="portada-marca" viewBox="0 0 120 130" aria-hidden="true">
             <defs>
-              <linearGradient id="pm-pin" x1="0" y1="0" x2="0.4" y2="1">
+              <linearGradient id="pm-u" gradientUnits="userSpaceOnUse" x1="20" y1="40" x2="70" y2="125">
                 <stop offset="0" stopColor="#ffffff" />
-                <stop offset="0.55" stopColor="#eef3ff" />
-                <stop offset="1" stopColor="#b9cdf5" />
+                <stop offset="0.6" stopColor="#f1f5ff" />
+                <stop offset="1" stopColor="#c3d4f7" />
               </linearGradient>
-              <linearGradient id="pm-mas" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#ffd1dc" />
-                <stop offset="0.5" stopColor="#ff8fa6" />
-                <stop offset="1" stopColor="#8fb4ff" />
+              <linearGradient id="pm-mas" gradientUnits="userSpaceOnUse" x1="62" y1="10" x2="104" y2="52">
+                <stop offset="0" stopColor="#ff6f93" />
+                <stop offset="0.38" stopColor="#ffd3de" />
+                <stop offset="0.55" stopColor="#ffffff" />
+                <stop offset="1" stopColor="#6f97ff" />
+              </linearGradient>
+              <linearGradient id="pm-brillo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff" stopOpacity=".9" />
+                <stop offset="1" stopColor="#fff" stopOpacity="0" />
               </linearGradient>
               <filter id="pm-sombra" x="-30%" y="-30%" width="160%" height="160%">
-                <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#0b2a7a" floodOpacity=".35" />
+                <feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#0b2a7a" floodOpacity=".4" />
               </filter>
             </defs>
-            <path filter="url(#pm-sombra)" fill="url(#pm-pin)" d="M48 14c-19.9 0-36 15.6-36 35 0 25.5 30.6 52.4 33.4 54.8a4 4 0 0 0 5.2 0C53.4 101.4 84 74.5 84 49c0-19.4-16.1-35-36-35Zm0 21a14 14 0 1 1 0 28 14 14 0 0 1 0-28Z" />
-            <path filter="url(#pm-sombra)" fill="url(#pm-mas)" d="M88 8a6 6 0 0 1 6 6v12h12a6 6 0 0 1 0 12H94v12a6 6 0 0 1-12 0V38H70a6 6 0 0 1 0-12h12V14a6 6 0 0 1 6-6Z" />
+            <g filter="url(#pm-sombra)">
+              <path fill="none" stroke="url(#pm-u)" strokeWidth="24" d="M26 46v42a20 20 0 0 0 40 0V46" />
+              <g transform="rotate(-6 84 31)">
+                <rect x="77" y="7" width="15" height="48" rx="7.5" fill="url(#pm-mas)" />
+                <rect x="60" y="23.5" width="48" height="15" rx="7.5" fill="url(#pm-mas)" />
+                <rect x="79" y="9" width="5" height="20" rx="2.5" fill="url(#pm-brillo)" />
+              </g>
+            </g>
           </svg>
           <div>
             <p className="portada-ceja">Ciencia de Datos e Inteligencia Artificial · Riobamba</p>

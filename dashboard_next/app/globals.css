@@ -134,14 +134,14 @@ b { font-weight: 650; }
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 36px;
   padding: 40px 16px 64px;
 }
-.portada-marca { width: 132px; height: 132px; margin-left: 8px; }
+.portada-marca { width: 128px; height: 139px; margin-left: 8px; overflow: visible; }
 .portada-ceja { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .9; margin-bottom: 10px; }
 .portada-t { margin: 0; font-size: clamp(36px, 5.2vw, 54px); line-height: 1.02; font-weight: 400; letter-spacing: -.025em; text-wrap: balance; }
 .portada-t em { font-style: italic; font-weight: 800; }
 .portada-d { margin-top: 16px; max-width: 62ch; font-size: 16px; line-height: 1.5; opacity: .92; text-wrap: pretty; }
 @media (max-width: 720px) {
   .portada-in { grid-template-columns: 1fr; gap: 16px; padding: 28px 16px 52px; }
-  .portada-marca { width: 76px; height: 76px; margin: 0; }
+  .portada-marca { width: 72px; height: 78px; margin: 0; }
   .portada-d { font-size: 15px; }
 }
 
